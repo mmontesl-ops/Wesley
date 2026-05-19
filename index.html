@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Fragancias Wesley</title>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      
+      <img src="Wesley.jpeg" width="300" height="300" alt="Logo Wesley">
+    </div>
+
+    <div class="barras">
+      <button onclick="abrir_cerrar_menu()" class="boton_menu" id="x" aria-label="Abrir o cerrar menú">Menú</button>
+    </div>
+
+    <nav id="menu" class="desplegable">
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#catalogo">Catálogo</a></li>
+        <li><a href="#admin-registro">Registrar Perfume</a></li>
+        <li><a href="#inventario-seccion">Inventario</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="contenedor-principal">
+    
+    <!-- SECCIÓN INICIO -->
+    <section id="inicio" class="seccion-presentacion">
+      <h1>¿Qué es Fragancias WESLEY?</h1>
+      <p>
+        Fragancias WESLEY es más que una marca de perfumes, es una experiencia sensorial diseñada para 
+        quienes buscan destacar con elegancia, frescura y personalidad. Cada fragancia está inspirada 
+        en momentos únicos, en la belleza de la naturaleza y en la esencia de la autenticidad.
+        <br><br>
+        Descubre el aroma que mejor representa tu personalidad 🌸
+      </p>
+    </section>
+
+    <section id="admin-registro" class="seccion-formulario">
+      <h2>Añadir Nueva Fragancia al Sistema</h2>
+      <form id="formulario-producto">
+        <div class="grupo-input">
+          <label for="nombre">Nombre del Perfume:</label>
+          <input type="text" id="nombre" required placeholder="Ej: Wesley Intense">
+        </div>
+        <div class="grupo-input">
+          <label for="categoria">Familia Olfativa / Categoría:</label>
+          <select id="categoria" required>
+            <option value="Amaderado">Amaderado</option>
+            <option value="Floral">Floral</option>
+            <option value="Cítrico">Cítrico</option>
+            <option value="Oriental">Oriental</option>
+          </select>
+        </div>
+        <div class="grupo-input">
+          <label for="precio">Precio (Q):</label>
+          <input type="number" id="precio" step="0.01" required placeholder="0.00">
+        </div>
+        <div class="grupo-input">
+          <label for="stock">Stock Inicial:</label>
+          <input type="number" id="stock" required placeholder="Ej: 10">
+        </div>
+        <button type="submit" class="boton-guardar">Registrar en Catálogo</button>
+      </form>
+    </section>
+
+    <section id="catalogo">
+      <h2>Nuestro Catálogo de Fragancias</h2>
+      <div class="productos" id="contenedor-productos">
+       
+      </div>
+    </section>
+
+    
+    <div class="panel-control">
+      
+      <!-- Gestión de Inventario -->
+      <section id="inventario-seccion" class="sub-panel">
+        <h2>Gestión de Inventario Estricto</h2>
+        <div class="tabla-responsiva">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Fragancia</th>
+                <th>Categoría</th>
+                <th>Precio</th>
+                <th>Stock Disponible</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-inventario">
+              <!-- Las filas de control de stock se generarán aquí -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Carrito Básico Exigido -->
+      <section id="carrito-seccion" class="sub-panel">
+        <h2>Tu Carrito de Compras</h2>
+        <div id="contenido-carrito">
+          <p class="carrito-vacio">El carrito está vacío.</p>
+        </div>
+        <div class="total-carrito">
+          <strong>Total: Q<span id="total-pago">0.00</span></strong>
+        </div>
+        <button onclick="simularCompra()" class="boton-comprar" style="width: 100%; margin-top: 15px;">Finalizar Venta / Descontar Stock</button>
+      </section>
+
+    </div>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Fragancias Wesley - Ingeniería en Sistemas</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
